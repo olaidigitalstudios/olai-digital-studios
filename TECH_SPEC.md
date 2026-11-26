@@ -1,10 +1,10 @@
 # Technical Specification Document (TSD)
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.4.0 (Production Live & Monetized Architecture)  
+**Document Version:** 1.5.0 (Games and Apps Catalog Architecture)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
-**Derived From:** [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.4.0)  
-**Last Updated:** 2026-11-05  
+**Derived From:** [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.5.0)  
+**Last Updated:** 2026-11-26  
 
 ---
 
@@ -16,7 +16,7 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 ┌────────────────────────────────────────────────────────┐
 │                   Development / Build                  │
 │                                                        │
-│  src/content/games/ ──┐                                │
+│  src/content/{games,apps}/ ──┐                         │
 │      (JSON / Zod)     │                                │
 │                       ▼                                │
 │  src/components/  ──► [ Astro Core (Vite Engine) ]     │
@@ -96,21 +96,27 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
     │       └── global.css          # Tailwind base, typography & motion tokens
     ├── components/
     │   ├── Hero.astro              # Full-viewport landing with Bodoni Moda & constellation canvas
-    │   ├── GamesSection.astro      # Section wrapper rendering the game catalog grid
-    │   ├── GameCard.astro          # Unobstructed art, status, title & 4-button launcher dock
+    │   ├── GamesSection.astro      # Games/apps catalog tabs and responsive grids
+    │   ├── GameCard.astro          # Shared game/app card, status, tagline and launcher dock
     │   ├── StoreIcon.astro         # Clean Simple Icons SVG vectors (no default title elements)
     │   ├── Tooltip.astro           # Singleton floating tooltip portal with collision detection
     │   └── Footer.astro            # Inquiries, Text Morph email copy & dual-channel support buttons
     ├── content/
-    │   ├── config.ts               # Content collection definitions & Zod validation schemas
+    │   ├── config.ts               # Shared game/app content schema and Zod validation
+    │   ├── apps/                   # Studio app entries (one JSON file per app)
+    │   │   └── offreel.json
     │   └── games/                  # Game entries (one JSON file per game)
-    │       ├── zen-fourier.json
-    │       ├── countagram.json
-    │       ├── grid-leap.json
-    │       ├── node-attack.json
+    │       ├── bridgeshift.json
     │       ├── checkless.json
+    │       ├── countagram.json
+    │       ├── edgeless-checkers.json
+    │       ├── flapcrypt.json
+    │       ├── fragma.json
+    │       ├── grid-leap.json
+    │       ├── hex-leap.json
+    │       ├── node-attack.json
     │       ├── rotatle.json
-    │       └── flapcrypt.json
+    │       └── zen-fourier.json
     ├── layouts/
     │   └── BaseLayout.astro        # HTML5 boilerplate, GA4 tag, SEO, OpenGraph, JSON-LD Schema
     └── pages/
@@ -136,7 +142,7 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 - **SEO & Canonical URLs:** Dynamic `<link rel="canonical">` and OpenGraph metadata generated against `https://olaidigitalstudios.netlify.app`.
 - **Structured Data (Schema.org):** Comprehensive `@graph` containing:
   - `Organization` metadata (studio identity, Chennai location, support email).
-  - `VideoGame` schema for all 9 catalog games (title, genre, platform, operating system, and offer availability).
+  - `VideoGame` schema for all 11 catalog games and `SoftwareApplication` schema for studio apps (title, genre, platform, operating system, and offer availability).
 - **Global Portal Mount:** Instantiates `<Tooltip />` immediately before `</body>` to prevent clipping by overflow-hidden containers.
 
 ### 4.2 Custom Tooltip Engine (`src/components/Tooltip.astro`)
@@ -154,8 +160,9 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 ### 4.4 Game Cards (`src/components/GameCard.astro`)
 - **Unobstructed 16:9 Frame:** Key artwork rendered with Sharp-optimized WebP images with an ambient blurred clone backdrop for non-standard aspect ratios.
 - **Launcher Dock Behavior:**
-  - Live games: Clickable 44×44px tiles linking to external stores. Web builds feature custom tooltip copy **`Play on Web`**; store links display **`Get on [Platform]`**.
-  - In-development games: Muted tiles (`opacity-60 cursor-not-allowed select-none`) with tooltips reading **`[Platform] — Planned`** (including **`Web — Planned`**).
+  - Available entries: Each platform tile is clickable only when its URL is configured. Links use `target="_blank"` and `rel="noopener noreferrer"`; missing URLs render a disabled **`[Platform] (Coming Soon)`** tile. Web links use **`Play on Web`**; store links use **`Get on [Platform]`**.
+  - In-development entries: Muted planned tiles with tooltips reading **`[Platform] — Planned`**.
+  - Taglines appear on cards for available entries; in-development entries show title and status without the tagline.
   - All card tooltips enforce `data-tooltip-placement="bottom"`.
 
 ### 4.5 Studio Footer & Monetization Hub (`src/components/Footer.astro`)
@@ -176,31 +183,29 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 ```typescript
 import { defineCollection, z } from 'astro:content';
 
-const gamesCollection = defineCollection({
-  type: 'data',
-  schema: ({ image }) =>
-    z.object({
-      title: z.string().min(1, 'Title is required'),
-      genre: z.string().min(1, 'Genre is required'),
-      tagline: z.string().min(1, 'Tagline is required'),
-      status: z.enum(['Available Now', 'In Development']),
-      coverImage: image(),
-      coverAlt: z.string().min(1, 'Cover alt text is required'),
-      releaseDate: z.string().optional(),
-      storeLinks: z
-        .array(
-          z.object({
-            platform: z.enum(['google-play', 'app-store', 'steam', 'itch', 'microsoft-store', 'web']),
-            url: z.string().url().or(z.literal('')).optional(),
-            label: z.string()
-          })
-        )
-        .optional()
-    })
-});
+const catalogItemSchema = ({ image }) =>
+  z.object({
+    title: z.string().min(1, 'Title is required'),
+    tagline: z.string().max(120, 'Tagline must be under 120 characters'),
+    genre: z.string(),
+    status: z.enum(['Available Now', 'In Development', 'Early Access']),
+    coverImage: image(),
+    coverAlt: z.string(),
+    featuredOrder: z.number().default(99),
+    storeLinks: z.array(z.object({
+      platform: z.enum(['google-play', 'app-store', 'steam', 'itch', 'microsoft-store', 'web']),
+      label: z.string(),
+      url: z.string().optional(),
+      primary: z.boolean().default(false)
+    })).default([])
+  });
+
+const gamesCollection = defineCollection({ type: 'data', schema: catalogItemSchema });
+const appsCollection = defineCollection({ type: 'data', schema: catalogItemSchema });
 
 export const collections = {
-  games: gamesCollection
+  games: gamesCollection,
+  apps: appsCollection
 };
 ```
 

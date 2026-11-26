@@ -1,0 +1,31 @@
+{
+  "title": "Edgeless Checkers",
+  "tagline": "Master the 360° board where every edge is in play.",
+  "genre": "Strategy / Board Game",
+  "status": "In Development",
+  "coverImage": "../../assets/images/games/edgeless-checkers.jpg",
+  "coverAlt": "Edgeless Checkers key art showing a 360-degree cylindrical wooden checkers board with white and red pieces",
+  "featuredOrder": 10,
+  "storeLinks": [
+    {
+      "platform": "google-play",
+      "label": "Google Play",
+      "primary": false
+    },
+    {
+      "platform": "microsoft-store",
+      "label": "Microsoft Store",
+      "primary": false
+    },
+    {
+      "platform": "itch",
+      "label": "itch.io",
+      "primary": false
+    },
+    {
+      "platform": "web",
+      "label": "Web",
+      "primary": false
+    }
+  ]
+}

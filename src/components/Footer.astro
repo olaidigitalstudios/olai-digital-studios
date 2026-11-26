@@ -2,6 +2,14 @@
 // Footer.astro — Studio footer with brand mark and Text Morph email copy
 const contactEmail = 'olaidigitalstudios@gmail.com';
 const currentYear = new Date().getFullYear();
+
+// Site build date automatically computed at build time
+const lastUpdatedMonthYear = new Intl.DateTimeFormat('en-US', {
+  month: 'long',
+  year: 'numeric'
+}).format(new Date());
+
+const lastUpdatedIso = new Date().toISOString().split('T')[0];
 ---
 
 <footer id="contact" class="border-t border-white/5 pt-16 pb-12 px-4 sm:px-6 lg:px-8">
@@ -29,6 +37,10 @@ const currentYear = new Date().getFullYear();
 
         <p class="text-base text-stone-300 max-w-sm leading-relaxed mt-2">
           Independent game development studio based in Chennai, Tamil Nadu, India.
+        </p>
+
+        <p class="font-sans text-xs text-stone-500 tracking-wide mt-1 select-none">
+          Portfolio updated <time datetime={lastUpdatedIso} class="text-stone-400 font-medium">{lastUpdatedMonthYear}</time>
         </p>
       </div>
 

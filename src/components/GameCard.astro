@@ -5,11 +5,15 @@ import type { CollectionEntry } from 'astro:content';
 import StoreIcon from './StoreIcon.astro';
 
 interface Props {
-  game: CollectionEntry<'games'>;
+  game?: CollectionEntry<'games'> | CollectionEntry<'apps'>;
+  item?: CollectionEntry<'games'> | CollectionEntry<'apps'>;
 }
 
-const { game } = Astro.props;
-const { title, tagline, genre, status, coverImage, coverAlt, storeLinks } = game.data;
+const entry = Astro.props.item || Astro.props.game;
+if (!entry) {
+  throw new Error('GameCard requires an item or game prop');
+}
+const { title, tagline, genre, status, coverImage, coverAlt, storeLinks } = entry.data;
 
 const isLive = status === 'Available Now';
 const singleGenre = genre.split('/')[0].trim();
@@ -35,7 +39,7 @@ const platformNames: Record<string, string> = {
     <!-- Ambient blurred background fill for non-16:9 images -->
     <Image
       src={coverImage}
-      alt=""
+      alt={`${title} ambient backdrop`}
       width={320}
       height={180}
       format="webp"
@@ -83,7 +87,7 @@ const platformNames: Record<string, string> = {
       <h3 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">
         {title}
       </h3>
-      {tagline && (
+      {isLive && tagline && (
         <p
           class="font-sans text-xs sm:text-[13px] text-stone-400 leading-relaxed line-clamp-2 min-h-[2.5rem] sm:min-h-[2.75rem]"
           title={tagline}

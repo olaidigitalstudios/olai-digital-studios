@@ -1,13 +1,13 @@
 # Implementation Specification Document (ISD)
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.4.0 (Production Live & Monetized Implementation)  
+**Document Version:** 1.5.0 (Games and Apps Catalog Implementation)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
 **Derived From:**  
-- [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.4.0)  
-- [TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md) (v1.4.0)  
-- [DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md) (v1.4.0)  
-**Last Updated:** 2026-11-05  
+- [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.5.0)  
+- [TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md) (v1.5.0)  
+- [DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md) (v1.5.0)  
+**Last Updated:** 2026-11-26  
 
 ---
 
@@ -165,20 +165,24 @@ export default {
 │   │       └── global.css          # Tailwind base, typography, motion tokens & tooltip styling
 │   ├── components/
 │   │   ├── Hero.astro              # Full-viewport screen with Bodoni Moda wordmark, location badge & scroll prompt
-│   │   ├── GamesSection.astro      # Section container querying Astro content collection
-│   │   ├── GameCard.astro          # Unobstructed 16:9 art, single genre in gold, centered title, tagline subtitle & launcher dock
+│   │   ├── GamesSection.astro      # Games/apps tab switcher and separately rendered grids
+│   │   ├── GameCard.astro          # Shared games/apps card; tagline shown for available entries
 │   │   ├── StoreIcon.astro         # Clean Simple Icons SVG platform marks (stripped of <title> tags)
 │   │   ├── Tooltip.astro           # Artisanal unscaled floating tooltip engine with is-gliding transitions
 │   │   └── Footer.astro            # Monetization dock (Cashfree & PayPal), Text Morph email copy, copyright
 │   ├── content/
-│   │   ├── config.ts               # Zod collection schema for game entries
+│   │   ├── config.ts               # Zod collection schema for game and app entries
+│   │   ├── apps/                   # Data files (one JSON file per studio app)
+│   │   │   └── offreel.json
 │   │   └── games/                  # Data files (one JSON file per studio title)
 │   │       ├── bridgeshift.json
 │   │       ├── checkless.json
 │   │       ├── countagram.json
+│   │       ├── edgeless-checkers.json
 │   │       ├── flapcrypt.json
 │   │       ├── fragma.json
 │   │       ├── grid-leap.json
+│   │       ├── hex-leap.json
 │   │       ├── node-attack.json
 │   │       ├── rotatle.json
 │   │       └── zen-fourier.json
@@ -192,10 +196,10 @@ export default {
 ├── package.json                    # Project dependencies and npm scripts
 ├── tailwind.config.mjs             # Tailwind design token configuration
 ├── tsconfig.json                   # TypeScript path aliases & strict rules
-├── PRODUCT_SPEC.md                 # Product Specification Document (v1.4.0)
-├── TECH_SPEC.md                    # Technical Specification Document (v1.4.0)
-├── DESIGN_SPEC.md                  # Design Specification & System Document (v1.4.0)
-└── IMPLEMENTATION_SPEC.md          # This implementation blueprint (v1.4.0)
+├── PRODUCT_SPEC.md                 # Product Specification Document (v1.5.0)
+├── TECH_SPEC.md                    # Technical Specification Document (v1.5.0)
+├── DESIGN_SPEC.md                  # Design Specification & System Document (v1.5.0)
+└── IMPLEMENTATION_SPEC.md          # This implementation blueprint (v1.5.0)
 ```
 
 ---
@@ -239,6 +243,7 @@ export default {
 - **Placement Override:** Game card store links enforce `data-tooltip-placement="bottom"` to prevent the tooltip from obscuring the game title located above the launcher dock.
 
 ### 4.4 Studio Monetization Dock (`src/components/Footer.astro`)
+- **Portfolio Update Stamp:** The footer computes the build date and displays its month and year with an ISO `datetime` value.
 - **"Support Our Craft" Interface:** Built as a dedicated community support tier directly above the legal copyright bar.
 - **Cashfree Hosted Payment Form:**
   - URL: `https://payments.cashfree.com/forms/support-olai`
@@ -274,7 +279,8 @@ export default {
                            │
 ┌──────────────────────────▼─────────────────────────────┐
 │ Phase 3: Content Collection & Schema Validation        │ [COMPLETED]
-│ - src/content/config.ts with Zod, 9 game data files    │
+│ - src/content/config.ts with shared Zod schema         │
+│ - 11 game data files and 1 app data file               │
 └──────────────────────────┬─────────────────────────────┘
                            │
 ┌──────────────────────────▼─────────────────────────────┐
@@ -319,8 +325,9 @@ export default {
 
 ## 7. Execution Readiness & Sign-Off Checklist
 
-- [x] **Product Specification** finalized and approved ([PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) v1.4.0).
-- [x] **Technical Specification** finalized and approved ([TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md) v1.4.0).
-- [x] **Design Specification & Tokens** finalized and approved ([DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md) v1.4.0).
-- [x] **Implementation Blueprint** fully synchronized and verified ([IMPLEMENTATION_SPEC.md](file:///E:/olai-digital-studios/IMPLEMENTATION_SPEC.md) v1.4.0).
-- [x] **Production Verification:** Zero Astro/TypeScript check errors, zero build errors, all 9 catalog games rendering cleanly, AdMob crawler file live at `/app-ads.txt`, monetization forms operational.
+- [x] **Product Specification** updated for catalog version 1.5.0 ([PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md)).
+- [x] **Technical Specification** updated for catalog version 1.5.0 ([TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md)).
+- [x] **Design Specification & Tokens** updated for catalog version 1.5.0 ([DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md)).
+- [x] **Implementation Blueprint** updated for catalog version 1.5.0 ([IMPLEMENTATION_SPEC.md](file:///E:/olai-digital-studios/IMPLEMENTATION_SPEC.md)).
+- [x] **Catalog Scope:** 11 game entries and 1 app entry are defined in their respective content collections and shown through the Games/Apps catalog switcher.
+- [x] **Launcher Behavior:** Available entries link only to configured URLs; missing URLs show disabled Coming Soon tiles. In-development entries show planned platform tiles.

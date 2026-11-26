@@ -1,0 +1,64 @@
+﻿OLAI DIGITAL STUDIOS — GAME LINKS AND TAGLINES
+Source: current game catalog in src/content/games. “No link listed” means the catalog has a platform entry but no URL.
+
+BridgeShift
+Tagline: Connect the bridges, shift the letters, and decode each hidden word.
+Google Play: No link listed
+Microsoft Store: No link listed
+itch.io: No link listed
+Web: No link listed
+
+Checkless
+Tagline: Solve chess-inspired puzzles on a rotating cylindrical board.
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless
+Microsoft Store: No link listed
+itch.io: No link listed
+Web: https://checkless.netlify.app/
+
+Countagram
+Tagline: Crack the letter counts. Uncover every anagram.
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.countagram
+Microsoft Store: https://apps.microsoft.com/detail/9mvz4fhkbml5
+itch.io: https://olaidigitalstudios.itch.io/countagram
+Web: https://countagram.netlify.app/
+
+Flapcrypt
+Tagline: Rotate tactile split-flap boards to crack cryptic quotes and word puzzles.
+Google Play: No link listed
+Microsoft Store: No link listed
+itch.io: No link listed
+Web: No link listed
+
+Fragma
+Tagline: A quiet, tactile 3D spatial puzzle. Rotate fragmented ceramic sculptures back into stillness.
+Google Play: No link listed
+Microsoft Store: No link listed
+itch.io: No link listed
+Web: No link listed
+
+Grid Leap
+Tagline: Leap across the grid. Match the number to your jump distance. Reach the goal!
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.gridleap
+Microsoft Store: https://apps.microsoft.com/detail/9plm78zfvjnv
+itch.io: https://olaidigitalstudios.itch.io/grid-leap
+Web: https://gridleap.netlify.app/
+
+Node Attack
+Tagline: Command a living network, sever enemy links, and conquer a 50-level cosmic strategy campaign.
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.nodeattack
+itch.io: https://olaidigitalstudios.itch.io/node-attack
+Microsoft Store: Not listed for this game
+Web: Not listed for this game
+
+Rotatle
+Tagline: Rotate the board, guide falling letters, and solve clever word puzzles.
+Google Play: No link listed
+Microsoft Store: No link listed
+itch.io: No link listed
+Web: No link listed
+
+Zen Fourier
+Tagline: Tune harmonic signals to restore lost shapes and uncover the memories of a vanished civilization.
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.zenfourier
+Microsoft Store: https://apps.microsoft.com/detail/9ng72fqgrb54?hl=en-US&gl=IN
+itch.io: https://olaidigitalstudios.itch.io/zen-fourier

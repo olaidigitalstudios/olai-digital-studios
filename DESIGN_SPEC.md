@@ -1,10 +1,10 @@
 # Design Specification & Design System
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.4.0 (Heritage & Craft Design System)  
+**Document Version:** 1.5.0 (Heritage & Craft Games and Apps Catalog)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
 **Derived From:** [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) & [TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md)  
-**Last Updated:** 2026-11-05  
+**Last Updated:** 2026-11-26  
 
 ---
 
@@ -143,17 +143,21 @@ Standardized CSS custom properties in `:root` and registered directly in Tailwin
 
 ---
 
-### 3.2 Game Showcase Card (`GameCard.astro`)
+### 3.2 Games and Apps Catalog (`GamesSection.astro` / `GameCard.astro`)
+- **Catalog Switcher:** Two opposing `Our Games` and `Our Apps` headings act as accessible tabs. The active heading is white with an expanded Champagne Gold accent line; the inactive heading is muted. The selected grid is shown and the other hidden.
+- **Catalog Scale:** The Games tab contains 11 titles; the Apps tab contains Offreel.
+- **Shared Card Component:** `GameCard.astro` renders both game and app entries, accepting either the `game` or `item` property.
 - **Structure:** Obsidian vertical card (`h-full flex flex-col rounded-2xl bg-gradient-to-b from-surface-elevated/40 via-surface to-surface border-t border-t-white/20 border-x border-x-white/10 border-b border-b-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_8px_24px_-8px_rgba(0,0,0,0.6)] overflow-hidden`).
 - **Card Anatomy:**
   1. **Clean Key Art Frame (Top):** 16:9 aspect ratio (`aspect-video bg-black/60`). 100% clean art with zero overlays. Non-16:9 images feature an ambient blurred background clone so art is never clipped. For in-development titles, the art frame renders in monochromatic classic lock (`grayscale contrast-[1.08] opacity-80`), providing immediate visual contrast against live releases.
   2. **Metadata Row:** Single concise genre in Champagne Gold uppercase tracking positioned opposite a release status pill (`● Available Now` in emerald, `● In Development` in amber).
-  3. **Centered Title & Tagline Subtitle:** High-contrast bold display title in `Manrope` paired with a 2-line muted tagline subtitle in `Plus Jakarta Sans` (`text-stone-400 text-xs sm:text-[13px] leading-relaxed line-clamp-2 min-h-[2.5rem] sm:min-h-[2.75rem]`), maintaining geometric baseline uniformity across cards.
+  3. **Centered Title & Tagline:** High-contrast bold display title in `Manrope`. The 2-line muted tagline subtitle appears for available entries only; in-development entries omit it.
   4. **Centered Store Launcher Dock (Bottom):**
      - Centered row of 44×44px tactile icon tiles (`w-11 h-11 rounded-xl`).
      - **Live Games:** Active clickable tiles with hover lift (`-translate-y-0.5`), gold illumination (`text-accent-gold`, `border-accent-gold/40`, `bg-accent-gold/10`).
      - **Tooltips:** Enforced `data-tooltip-placement="bottom"`. Displays **`Play on Web`** for browser editions, **`Get on [Platform]`** for store editions.
-     - **In-Development Games:** Explicitly labeled `"Planned on"` with matching disabled icon tiles (`cursor-not-allowed`, `select-none`, `opacity-60`). Tooltips read **`[Platform] — Planned`** (including **`Web — Planned`**).
+     - **In-Development Entries:** Explicitly labeled `"Planned on"` with matching disabled icon tiles (`cursor-not-allowed`, `select-none`, `opacity-60`). Tooltips read **`[Platform] — Planned`**.
+     - **Available Entries Without a URL:** Render the platform tile as disabled with **`[Platform] (Coming Soon)`** tooltip copy.
 
 ---
 
@@ -177,7 +181,7 @@ Standardized CSS custom properties in `:root` and registered directly in Tailwin
 
 ### 3.4 Studio Footer & Monetization Hub (`Footer.astro`)
 - **Multi-Column Studio Signature Split (`md:grid-cols-2`):**
-  1. **Left Column:** `Bodoni Moda` wordmark with studio provenance statement.
+  1. **Left Column:** `Bodoni Moda` wordmark with studio provenance statement and a subtle build-date `Portfolio updated` month/year label.
   2. **Right Column:** Section label `GET IN TOUCH`, subtitle copy, interactive email copy widget, and dual-channel support hub.
 - **Interactive Email Copy Widget:** Email address with Text Morph button (`"Copy"` $\rightarrow$ `"Copied!"` $\rightarrow$ `"Copy"` after 2.5s) using `transitions-dev` character-diff morphing and gold active highlight.
 - **Dual-Channel Monetization Hub ("Support Our Craft"):**

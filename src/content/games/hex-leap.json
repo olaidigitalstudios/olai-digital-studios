@@ -1,0 +1,31 @@
+{
+  "title": "Hex Leap",
+  "tagline": "Navigate a hex grid by adding and subtracting tile values to hit the exact target.",
+  "genre": "Puzzle / Directional Arithmetic Puzzle",
+  "status": "In Development",
+  "coverImage": "../../assets/images/games/hex-leap.jpg",
+  "coverAlt": "Hex Leap key art showing glowing neon hexagonal tiles with mathematical operators and a jumping energy orb",
+  "featuredOrder": 11,
+  "storeLinks": [
+    {
+      "platform": "google-play",
+      "label": "Google Play",
+      "primary": false
+    },
+    {
+      "platform": "microsoft-store",
+      "label": "Microsoft Store",
+      "primary": false
+    },
+    {
+      "platform": "itch",
+      "label": "itch.io",
+      "primary": false
+    },
+    {
+      "platform": "web",
+      "label": "Web",
+      "primary": false
+    }
+  ]
+}

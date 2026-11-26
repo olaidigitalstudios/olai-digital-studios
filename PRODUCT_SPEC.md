@@ -1,9 +1,9 @@
 # Product Specification Document (PSD)
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.4.0 (Production Live & Monetized)  
+**Document Version:** 1.5.0 (Games and Apps Catalog)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
-**Last Updated:** 2026-11-05  
+**Last Updated:** 2026-11-26  
 
 ---
 
@@ -71,13 +71,13 @@ https://olaidigitalstudios.netlify.app/
 │     │     └── Ambient Scroll Cue ("Scroll to Explore" ↓ with custom tooltip)
 │     │
 │     ├── [Games Showcase Section (#games)]
-│     │     ├── Section Header ("Our Games" with expanding gold hairline)
-│     │     └── Responsive Showcase Grid (7 Game Titles)
+│     │     ├── Opposing "Our Games" / "Our Apps" catalog tabs
+│     │     └── Responsive grids (11 games and 1 studio app)
 │     │           └── Game Card Components:
 │     │                 ├── 100% Clean Key Art (Unobstructed, Ambient Blurred Fill)
 │     │                 ├── Single Concise Genre Tag in Champagne Gold
 │     │                 ├── Release Status Pill (Available Now / In Development)
-│     │                 ├── Centered Game Title
+│     │                 ├── Centered Title (tagline shown for available titles)
 │     │                 └── Centered Store Icon Launcher Dock:
 │     │                       ├── Available Games: Tactile launcher buttons (Google Play, Microsoft Store, itch.io, Web)
 │     │                       └── In-Development Games: Disabled dock labeled "Planned on"
@@ -114,21 +114,22 @@ https://olaidigitalstudios.netlify.app/
 - **Studio Provenance:** A frosted pill badge in `Plus Jakarta Sans` with a pulsating Champagne Gold indicator reading **Based in Chennai, Tamil Nadu, India**.
 - **Scroll Cue:** A geometrically centered prompt (**`Scroll to Explore`** ↓) with optical letter-spacing compensation, bouncing chevron, and custom tooltip (`data-tooltip="View our game catalog"`).
 
-### 6.2 Games Showcase Section (`#games`)
-- **Section Heading:** Clean categorization identifying the studio's game catalog with scroll-driven expanding Champagne Gold accent line.
+### 6.2 Games and Apps Catalog (`#games`)
+- **Catalog Switcher:** Accessible opposing `Our Games` and `Our Apps` tabs switch between separately rendered game and app grids; games are selected by default. Active titles use a Champagne Gold accent line.
+- **Catalog Content:** 11 game entries and the Offreel studio app are loaded from the `games` and `apps` Astro content collections, ordered by `featuredOrder`.
 - **Card Architecture:**
   - **Clean Key Art Frame:** 100% unobstructed key art with zero overlays or text badges. Non-16:9 images feature an ambient blurred background clone so art is never clipped.
   - **Metadata Row:** Single concise genre in `Plus Jakarta Sans` in Champagne Gold positioned opposite a release status pill (`● Available Now` in emerald, `● In Development` in amber).
-  - **Centered Title:** High-contrast, bold display title in `Manrope` centered within the card body.
+  - **Centered Title:** High-contrast, bold display title in `Manrope` centered within the card body. Taglines are displayed only for available titles.
   - **Centered Store Icon Launcher Dock:**
     - Live games feature tactile 44×44px icon tiles linking directly to external stores using official **Simple Icons** vectors (`google-play`, `microsoft-store`, `itch`, `web`).
     - Tooltip Copy: Active web builds display **`Play on Web`**, store links display **`Get on [Platform]`**.
-    - In-development games are explicitly labeled with `"Planned on"` and feature matching disabled icon tiles (`cursor-not-allowed`, `select-none`, muted opacity) with tooltips reading **`[Platform] — Planned`** (including **`Web — Planned`**).
+    - In-development entries are labeled `Planned on` and use disabled platform tiles with **`[Platform] — Planned`** tooltips. Available entries with no configured URL show a disabled **`[Platform] (Coming Soon)`** tile.
     - All card tooltips anchor to `data-tooltip-placement="bottom"` to eliminate any overlap with game titles.
 
 ### 6.3 Footer and Monetization Section (`#contact`)
 - **Studio Signature Split Layout:** Two-column responsive architecture (`md:grid-cols-2`).
-  - **Left Column:** Displays the `Bodoni Moda` brand signature and studio provenance statement.
+  - **Left Column:** Displays the `Bodoni Moda` brand signature, studio provenance statement, and a build-date `Portfolio updated` month/year label.
   - **Right Column:** Section label `GET IN TOUCH`, subtitle copy, interactive email copy widget, and studio monetization hub.
 - **Direct Email & Clipboard Action:** Displays `olaidigitalstudios@gmail.com` with a one-click Text Morph interaction (`"Copy"` $\rightarrow$ `"Copied!"`) with temporary confirmation feedback and screen-reader polite announcement.
 - **Dual-Gateway "Support Our Craft" Hub:**
@@ -148,20 +149,31 @@ https://olaidigitalstudios.netlify.app/
 
 ---
 
-## 7. Content Catalog (7 Configured Titles)
+## 7. Game Catalog (11 Titles)
 
-| Title | Single Genre | Status | Available / Target Platforms | Key Art File |
+Taglines and platform URLs below reflect the current game content entries. Only `Available Now` entries expose configured URLs as active links. In-development entries show planned tiles; available entries without a URL show a Coming Soon tile.
+
+| Title | Genre | Status | Tagline | Configured platform links |
 | :--- | :--- | :--- | :--- | :--- |
-| **Grid Leap** | `Puzzle` | Available Now | Google Play, Microsoft Store, itch.io, Web (`https://gridleap.netlify.app/`) | `grid-leap.png` (1920×1080) |
-| **Countagram** | `Word Puzzle` | Available Now | Google Play, Microsoft Store, itch.io, Web (`https://countagram.netlify.app/`) | `countagram.jpg` (1024×500) |
-| **Zen Fourier** | `Puzzle` | Available Now | Google Play, Microsoft Store, itch.io | `zen-fourier.jpg` (1024×500) |
-| **Node Attack** | `Strategy` | Available Now | Google Play, itch.io | `node-attack.png` (512×512) |
-| **Checkless** | `Puzzle` | In Development | Planned: Google Play, Microsoft Store, itch.io, Web (`https://checkless.netlify.app/`) | `checkless.png` (1024×500) |
-| **Rotatle** | `Word Puzzle` | In Development | Planned: Google Play, Microsoft Store, itch.io, Web | `rotatle.png` (1024×500) |
-| **Flapcrypt** | `Word Puzzle` | In Development | Planned: Google Play, Microsoft Store, itch.io, Web | `flapcrypt.png` (1024×500) |
+| **BridgeShift** | Puzzle | In Development | Connect the bridges, shift the letters, and decode each hidden word. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **Checkless** | Puzzle | In Development | Solve chess-inspired puzzles on a rotating cylindrical board. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless`), Web (`https://checkless.netlify.app/`); Microsoft Store and itch.io (no URL) |
+| **Countagram** | Word Puzzle | Available Now | Crack the letter counts. Uncover every anagram. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.countagram`), Microsoft Store (`https://apps.microsoft.com/detail/9mvz4fhkbml5`), itch.io (`https://olaidigitalstudios.itch.io/countagram`), Web (`https://countagram.netlify.app/`) |
+| **Edgeless Checkers** | Strategy | In Development | Master the 360° board where every edge is in play. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **Flapcrypt** | Word Puzzle | In Development | Rotate tactile split-flap boards to crack cryptic quotes and word puzzles. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **Fragma** | Puzzle / 3D Spatial / Cozy Tactile | In Development | A quiet, tactile 3D spatial puzzle. Rotate fragmented ceramic sculptures back into stillness. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **Grid Leap** | Puzzle | Available Now | Leap across the grid. Match the number to your jump distance. Reach the goal! | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.gridleap`), Microsoft Store (`https://apps.microsoft.com/detail/9plm78zfvjnv`), itch.io (`https://olaidigitalstudios.itch.io/grid-leap`), Web (`https://gridleap.netlify.app/`) |
+| **Hex Leap** | Puzzle / Directional Arithmetic Puzzle | In Development | Navigate a hex grid by adding and subtracting tile values to hit the exact target. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **Node Attack** | Strategy | Available Now | Command a living network, sever enemy links, and conquer a 50-level cosmic strategy campaign. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.nodeattack`), itch.io (`https://olaidigitalstudios.itch.io/node-attack`) |
+| **Rotatle** | Word Puzzle | Available Now | Rotate the board, guide falling letters, and solve clever word puzzles. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.rotatle`), Microsoft Store (`https://apps.microsoft.com/detail/9p3g46b9z54f?hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/rotatle`), Web (`https://rotatle.netlify.app/`) |
+| **Zen Fourier** | Puzzle | Available Now | Tune harmonic signals to restore lost shapes and uncover the memories of a vanished civilization. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.zenfourier`), Microsoft Store (`https://apps.microsoft.com/detail/9ng72fqgrb54?hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/zen-fourier`) |
+
+### Studio App Catalog
+
+| App | Genre | Status | Tagline | Configured platforms |
+| :--- | :--- | :--- | :--- | :--- |
+| **Offreel** | Application | In Development | A player-first studio application in active development. | Google Play and Web (planned) |
 
 ---
-
 ## 8. Functional Requirements
 
 - **FR-01: Unobstructed Art Display:** Game cards must display key artwork completely clean without floating overlays.

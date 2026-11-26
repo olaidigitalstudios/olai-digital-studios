@@ -1,0 +1,21 @@
+{
+  "title": "Offreel",
+  "tagline": "A player-first studio application in active development.",
+  "genre": "Application",
+  "status": "In Development",
+  "coverImage": "../../assets/images/apps/offreel.png",
+  "coverAlt": "Offreel key art showing geometric media aperture and studio application branding",
+  "featuredOrder": 1,
+  "storeLinks": [
+    {
+      "platform": "google-play",
+      "label": "Google Play",
+      "primary": false
+    },
+    {
+      "platform": "web",
+      "label": "Web",
+      "primary": false
+    }
+  ]
+}

@@ -18,6 +18,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL(ogImage, Astro.site);
 
 const allGames = await getCollection('games');
+const allApps = await getCollection('apps');
 
 const schemaGraph = {
   "@context": "https://schema.org",
@@ -65,6 +66,31 @@ const schemaGraph = {
           "price": "0",
           "priceCurrency": "USD",
           "availability": game.data.status === 'Available Now' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
+        }
+      };
+    }),
+    ...allApps.map((app) => {
+      const playStore = app.data.storeLinks?.find((l) => l.platform === 'google-play' && l.url);
+      const primaryUrl = playStore?.url || `https://olaidigitalstudios.netlify.app/#${app.id}`;
+
+      return {
+        "@type": "SoftwareApplication",
+        "name": app.data.title,
+        "description": app.data.tagline,
+        "applicationCategory": "Application",
+        "operatingSystem": "Android",
+        "author": {
+          "@id": "https://olaidigitalstudios.netlify.app/#organization"
+        },
+        "publisher": {
+          "@id": "https://olaidigitalstudios.netlify.app/#organization"
+        },
+        "url": primaryUrl,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": app.data.status === 'Available Now' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
         }
       };
     })
