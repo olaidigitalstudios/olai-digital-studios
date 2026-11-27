@@ -1,10 +1,10 @@
 # Design Specification & Design System
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.5.0 (Heritage & Craft Games and Apps Catalog)  
+**Document Version:** 1.5.1 (Heritage & Craft Games and Apps Catalog)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
 **Derived From:** [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) & [TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md)  
-**Last Updated:** 2026-11-26  
+**Last Updated:** 2026-11-27  
 
 ---
 

@@ -1,9 +1,9 @@
 # Product Specification Document (PSD)
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.5.0 (Games and Apps Catalog)  
+**Document Version:** 1.5.1 (Games and Apps Catalog Update)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
-**Last Updated:** 2026-11-26  
+**Last Updated:** 2026-11-27  
 
 ---
 
@@ -159,7 +159,7 @@ Taglines and platform URLs below reflect the current game content entries. Only 
 | **Checkless** | Puzzle | In Development | Solve chess-inspired puzzles on a rotating cylindrical board. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless`), Web (`https://checkless.netlify.app/`); Microsoft Store and itch.io (no URL) |
 | **Countagram** | Word Puzzle | Available Now | Crack the letter counts. Uncover every anagram. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.countagram`), Microsoft Store (`https://apps.microsoft.com/detail/9mvz4fhkbml5`), itch.io (`https://olaidigitalstudios.itch.io/countagram`), Web (`https://countagram.netlify.app/`) |
 | **Edgeless Checkers** | Strategy | In Development | Master the 360° board where every edge is in play. | Google Play, Microsoft Store, itch.io, Web (planned) |
-| **Flapcrypt** | Word Puzzle | In Development | Rotate tactile split-flap boards to crack cryptic quotes and word puzzles. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **Flapcrypt** | Word Puzzle | Available Now | Decipher cryptic quotes on tactile split-flap mechanical boards. Rotate & solve! | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.flapcrypt`), Microsoft Store (`https://apps.microsoft.com/detail/9nmm1dlvv0nc?hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/flapcrypt-the-mechanical-cryptogram`), Web (`https://flapcrypt.netlify.app/`) |
 | **Fragma** | Puzzle / 3D Spatial / Cozy Tactile | In Development | A quiet, tactile 3D spatial puzzle. Rotate fragmented ceramic sculptures back into stillness. | Google Play, Microsoft Store, itch.io, Web (planned) |
 | **Grid Leap** | Puzzle | Available Now | Leap across the grid. Match the number to your jump distance. Reach the goal! | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.gridleap`), Microsoft Store (`https://apps.microsoft.com/detail/9plm78zfvjnv`), itch.io (`https://olaidigitalstudios.itch.io/grid-leap`), Web (`https://gridleap.netlify.app/`) |
 | **Hex Leap** | Puzzle / Directional Arithmetic Puzzle | In Development | Navigate a hex grid by adding and subtracting tile values to hit the exact target. | Google Play, Microsoft Store, itch.io, Web (planned) |
@@ -171,7 +171,7 @@ Taglines and platform URLs below reflect the current game content entries. Only 
 
 | App | Genre | Status | Tagline | Configured platforms |
 | :--- | :--- | :--- | :--- | :--- |
-| **Offreel** | Application | In Development | A player-first studio application in active development. | Google Play and Web (planned) |
+| **Offreel** | Application | In Development | A player-first studio application in active development. | Google Play (planned; no URL configured) |
 
 ---
 ## 8. Functional Requirements

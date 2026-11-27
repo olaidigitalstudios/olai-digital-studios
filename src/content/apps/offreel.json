@@ -4,17 +4,12 @@
   "genre": "Application",
   "status": "In Development",
   "coverImage": "../../assets/images/apps/offreel.png",
-  "coverAlt": "Offreel key art showing geometric media aperture and studio application branding",
+  "coverAlt": "Offreel key art showing Swipe Your Local Media, Offline and a vertical media player card",
   "featuredOrder": 1,
   "storeLinks": [
     {
       "platform": "google-play",
       "label": "Google Play",
-      "primary": false
-    },
-    {
-      "platform": "web",
-      "label": "Web",
       "primary": false
     }
   ]

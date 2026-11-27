@@ -1,10 +1,10 @@
 # Technical Specification Document (TSD)
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.5.0 (Games and Apps Catalog Architecture)  
+**Document Version:** 1.5.1 (Games and Apps Catalog Architecture)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
-**Derived From:** [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.5.0)  
-**Last Updated:** 2026-11-26  
+**Derived From:** [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.5.1)  
+**Last Updated:** 2026-11-27  
 
 ---
 

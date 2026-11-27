@@ -1,13 +1,13 @@
 # Implementation Specification Document (ISD)
 **Project Name:** Olai Digital Studios - Official Portfolio Website  
-**Document Version:** 1.5.0 (Games and Apps Catalog Implementation)  
+**Document Version:** 1.5.1 (Games and Apps Catalog Implementation)  
 **Status:** Live in Production  
 **Live Production URL:** `https://olaidigitalstudios.netlify.app/`  
 **Derived From:**  
-- [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.5.0)  
-- [TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md) (v1.5.0)  
-- [DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md) (v1.5.0)  
-**Last Updated:** 2026-11-26  
+- [PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md) (v1.5.1)  
+- [TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md) (v1.5.1)  
+- [DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md) (v1.5.1)  
+**Last Updated:** 2026-11-27  
 
 ---
 
@@ -196,10 +196,10 @@ export default {
 ├── package.json                    # Project dependencies and npm scripts
 ├── tailwind.config.mjs             # Tailwind design token configuration
 ├── tsconfig.json                   # TypeScript path aliases & strict rules
-├── PRODUCT_SPEC.md                 # Product Specification Document (v1.5.0)
-├── TECH_SPEC.md                    # Technical Specification Document (v1.5.0)
-├── DESIGN_SPEC.md                  # Design Specification & System Document (v1.5.0)
-└── IMPLEMENTATION_SPEC.md          # This implementation blueprint (v1.5.0)
+├── PRODUCT_SPEC.md                 # Product Specification Document (v1.5.1)
+├── TECH_SPEC.md                    # Technical Specification Document (v1.5.1)
+├── DESIGN_SPEC.md                  # Design Specification & System Document (v1.5.1)
+└── IMPLEMENTATION_SPEC.md          # This implementation blueprint (v1.5.1)
 ```
 
 ---
@@ -325,9 +325,9 @@ export default {
 
 ## 7. Execution Readiness & Sign-Off Checklist
 
-- [x] **Product Specification** updated for catalog version 1.5.0 ([PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md)).
-- [x] **Technical Specification** updated for catalog version 1.5.0 ([TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md)).
-- [x] **Design Specification & Tokens** updated for catalog version 1.5.0 ([DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md)).
-- [x] **Implementation Blueprint** updated for catalog version 1.5.0 ([IMPLEMENTATION_SPEC.md](file:///E:/olai-digital-studios/IMPLEMENTATION_SPEC.md)).
+- [x] **Product Specification** updated for catalog version 1.5.1 ([PRODUCT_SPEC.md](file:///E:/olai-digital-studios/PRODUCT_SPEC.md)).
+- [x] **Technical Specification** updated for catalog version 1.5.1 ([TECH_SPEC.md](file:///E:/olai-digital-studios/TECH_SPEC.md)).
+- [x] **Design Specification & Tokens** updated for catalog version 1.5.1 ([DESIGN_SPEC.md](file:///E:/olai-digital-studios/DESIGN_SPEC.md)).
+- [x] **Implementation Blueprint** updated for catalog version 1.5.1 ([IMPLEMENTATION_SPEC.md](file:///E:/olai-digital-studios/IMPLEMENTATION_SPEC.md)).
 - [x] **Catalog Scope:** 11 game entries and 1 app entry are defined in their respective content collections and shown through the Games/Apps catalog switcher.
 - [x] **Launcher Behavior:** Available entries link only to configured URLs; missing URLs show disabled Coming Soon tiles. In-development entries show planned platform tiles.
