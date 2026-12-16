@@ -1,19 +1,20 @@
 ﻿OLAI DIGITAL STUDIOS — GAME LINKS AND TAGLINES
-Source: current game catalog in src/content/games. “No link listed” means the catalog has a platform entry but no URL.
+Source: src/content/games/*.json. “No URL” means the catalog has no URL for that platform.
 
 BridgeShift
 Tagline: Connect the bridges, shift the letters, and decode each hidden word.
-Google Play: No link listed
-Microsoft Store: No link listed
-itch.io: No link listed
-Web: No link listed
+Google Play: No URL
+Microsoft Store: No URL
+itch.io: No URL
+Web: No URL
 
 Checkless
 Tagline: Solve chess-inspired puzzles on a rotating cylindrical board.
 Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless
-Microsoft Store: No link listed
-itch.io: No link listed
-Web: https://checkless.netlify.app/
+Microsoft Store: https://apps.microsoft.com/search/publisher?name=OLAI+Digital+Studios&hl=en-US&gl=IN
+itch.io: https://olaidigitalstudios.itch.io/checkless
+Web: https://checkless-chess-puzzle.netlify.app/
+Reddit: https://www.reddit.com/r/Checkless/
 
 Countagram
 Tagline: Crack the letter counts. Uncover every anagram.
@@ -22,19 +23,26 @@ Microsoft Store: https://apps.microsoft.com/detail/9mvz4fhkbml5
 itch.io: https://olaidigitalstudios.itch.io/countagram
 Web: https://countagram.netlify.app/
 
+Edgeless Checkers
+Tagline: Master the 360Â° board where every edge is in play.
+Google Play: No URL
+Microsoft Store: No URL
+itch.io: No URL
+Web: No URL
+
 Flapcrypt
-Tagline: Rotate tactile split-flap boards to crack cryptic quotes and word puzzles.
-Google Play: No link listed
-Microsoft Store: No link listed
-itch.io: No link listed
-Web: No link listed
+Tagline: Decipher cryptic quotes on tactile split-flap mechanical boards. Rotate & solve!
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.flapcrypt
+Microsoft Store: https://apps.microsoft.com/detail/9nmm1dlvv0nc?hl=en-US&gl=IN
+itch.io: https://olaidigitalstudios.itch.io/flapcrypt-the-mechanical-cryptogram
+Web: https://flapcrypt.netlify.app/
 
 Fragma
 Tagline: A quiet, tactile 3D spatial puzzle. Rotate fragmented ceramic sculptures back into stillness.
-Google Play: No link listed
-Microsoft Store: No link listed
-itch.io: No link listed
-Web: No link listed
+Google Play: No URL
+Microsoft Store: No URL
+itch.io: No URL
+Web: No URL
 
 Grid Leap
 Tagline: Leap across the grid. Match the number to your jump distance. Reach the goal!
@@ -43,19 +51,40 @@ Microsoft Store: https://apps.microsoft.com/detail/9plm78zfvjnv
 itch.io: https://olaidigitalstudios.itch.io/grid-leap
 Web: https://gridleap.netlify.app/
 
+Hex Leap
+Tagline: Navigate a hex grid by adding and subtracting tile values to hit the exact target.
+Google Play: No URL
+Microsoft Store: No URL
+itch.io: No URL
+Web: No URL
+
+LastLink
+Tagline: Link the words. Close the chain.
+Google Play: No URL
+Microsoft Store: No URL
+itch.io: No URL
+Web: No URL
+
 Node Attack
 Tagline: Command a living network, sever enemy links, and conquer a 50-level cosmic strategy campaign.
 Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.nodeattack
+Microsoft Store: Not listed
 itch.io: https://olaidigitalstudios.itch.io/node-attack
-Microsoft Store: Not listed for this game
-Web: Not listed for this game
+Web: Not listed
 
 Rotatle
 Tagline: Rotate the board, guide falling letters, and solve clever word puzzles.
-Google Play: No link listed
-Microsoft Store: No link listed
-itch.io: No link listed
-Web: No link listed
+Google Play: https://play.google.com/store/apps/details?id=com.olaidigitalstudios.rotatle
+Microsoft Store: https://apps.microsoft.com/detail/9p3g46b9z54f?hl=en-US&gl=IN
+itch.io: https://olaidigitalstudios.itch.io/rotatle
+Web: https://rotatle.netlify.app/
+
+Tripoint
+Tagline: Triangulate the world.
+Google Play: No URL
+Microsoft Store: No URL
+itch.io: No URL
+Web: No URL
 
 Zen Fourier
 Tagline: Tune harmonic signals to restore lost shapes and uncover the memories of a vanished civilization.

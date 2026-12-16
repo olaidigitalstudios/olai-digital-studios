@@ -142,7 +142,7 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 - **SEO & Canonical URLs:** Dynamic `<link rel="canonical">` and OpenGraph metadata generated against `https://olaidigitalstudios.netlify.app`.
 - **Structured Data (Schema.org):** Comprehensive `@graph` containing:
   - `Organization` metadata (studio identity, Chennai location, support email).
-  - `VideoGame` schema for all 11 catalog games and `SoftwareApplication` schema for studio apps (title, genre, platform, operating system, and offer availability).
+  - `VideoGame` schema for all 13 catalog games and `SoftwareApplication` schema for studio apps (title, genre, platform, operating system, and offer availability).
 - **Global Portal Mount:** Instantiates `<Tooltip />` immediately before `</body>` to prevent clipping by overflow-hidden containers.
 
 ### 4.2 Custom Tooltip Engine (`src/components/Tooltip.astro`)
@@ -154,13 +154,13 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 - **Touch & Accessibility Guards:** Suppressed on touch devices (`@media (hover: none)`), supports `Tab` keyboard focus, and dismisses on `Escape` or scroll.
 
 ### 4.3 Clean Vector Icons (`src/components/StoreIcon.astro`)
-- Brand icons (Google Play, Microsoft Store, itch.io, Steam, App Store, Web, GitHub) rendered from canonical Simple Icons vectors.
+- Brand icons (Google Play, Microsoft Store, itch.io, Steam, App Store, Web, Reddit, GitHub) rendered from canonical Simple Icons vectors.
 - **Zero Browser Default Tooltips:** All SVG `<title>` elements are completely omitted. Parent links and badges carry explicit `aria-label` attributes for screen readers, preventing browsers from rendering the native OS tooltip.
 
 ### 4.4 Game Cards (`src/components/GameCard.astro`)
 - **Unobstructed 16:9 Frame:** Key artwork rendered with Sharp-optimized WebP images with an ambient blurred clone backdrop for non-standard aspect ratios.
 - **Launcher Dock Behavior:**
-  - Available entries: Each platform tile is clickable only when its URL is configured. Links use `target="_blank"` and `rel="noopener noreferrer"`; missing URLs render a disabled **`[Platform] (Coming Soon)`** tile. Web links use **`Play on Web`**; store links use **`Get on [Platform]`**.
+  - Available entries: Each platform tile is clickable only when its URL is configured. Links use `target="_blank"` and `rel="noopener noreferrer"`; missing URLs render a disabled **`[Platform] (Coming Soon)`** tile. Web links use **`Play on Web`**; Reddit links use **`Play on Reddit`**; store links use **`Get on [Platform]`**.
   - In-development entries: Muted planned tiles with tooltips reading **`[Platform] — Planned`**.
   - Taglines appear on cards for available entries; in-development entries show title and status without the tagline.
   - All card tooltips enforce `data-tooltip-placement="bottom"`.
@@ -193,7 +193,7 @@ const catalogItemSchema = ({ image }) =>
     coverAlt: z.string(),
     featuredOrder: z.number().default(99),
     storeLinks: z.array(z.object({
-      platform: z.enum(['google-play', 'app-store', 'steam', 'itch', 'microsoft-store', 'web']),
+      platform: z.enum(['google-play', 'app-store', 'steam', 'itch', 'microsoft-store', 'web', 'reddit']),
       label: z.string(),
       url: z.string().optional(),
       primary: z.boolean().default(false)

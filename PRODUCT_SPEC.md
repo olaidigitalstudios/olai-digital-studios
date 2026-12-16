@@ -149,29 +149,31 @@ https://olaidigitalstudios.netlify.app/
 
 ---
 
-## 7. Game Catalog (11 Titles)
+## 7. Game Catalog (13 Titles)
 
 Taglines and platform URLs below reflect the current game content entries. Only `Available Now` entries expose configured URLs as active links. In-development entries show planned tiles; available entries without a URL show a Coming Soon tile.
 
 | Title | Genre | Status | Tagline | Configured platform links |
 | :--- | :--- | :--- | :--- | :--- |
 | **BridgeShift** | Puzzle | In Development | Connect the bridges, shift the letters, and decode each hidden word. | Google Play, Microsoft Store, itch.io, Web (planned) |
-| **Checkless** | Puzzle | In Development | Solve chess-inspired puzzles on a rotating cylindrical board. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless`), Web (`https://checkless.netlify.app/`); Microsoft Store and itch.io (no URL) |
+| **Checkless** | Puzzle | Available Now | Solve chess-inspired puzzles on a rotating cylindrical board. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless`), Microsoft Store (`https://apps.microsoft.com/search/publisher?name=OLAI+Digital+Studios&hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/checkless`), Web (`https://checkless-chess-puzzle.netlify.app/`), Reddit (`https://www.reddit.com/r/Checkless/`) |
 | **Countagram** | Word Puzzle | Available Now | Crack the letter counts. Uncover every anagram. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.countagram`), Microsoft Store (`https://apps.microsoft.com/detail/9mvz4fhkbml5`), itch.io (`https://olaidigitalstudios.itch.io/countagram`), Web (`https://countagram.netlify.app/`) |
 | **Edgeless Checkers** | Strategy | In Development | Master the 360° board where every edge is in play. | Google Play, Microsoft Store, itch.io, Web (planned) |
 | **Flapcrypt** | Word Puzzle | Available Now | Decipher cryptic quotes on tactile split-flap mechanical boards. Rotate & solve! | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.flapcrypt`), Microsoft Store (`https://apps.microsoft.com/detail/9nmm1dlvv0nc?hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/flapcrypt-the-mechanical-cryptogram`), Web (`https://flapcrypt.netlify.app/`) |
 | **Fragma** | Puzzle / 3D Spatial / Cozy Tactile | In Development | A quiet, tactile 3D spatial puzzle. Rotate fragmented ceramic sculptures back into stillness. | Google Play, Microsoft Store, itch.io, Web (planned) |
 | **Grid Leap** | Puzzle | Available Now | Leap across the grid. Match the number to your jump distance. Reach the goal! | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.gridleap`), Microsoft Store (`https://apps.microsoft.com/detail/9plm78zfvjnv`), itch.io (`https://olaidigitalstudios.itch.io/grid-leap`), Web (`https://gridleap.netlify.app/`) |
 | **Hex Leap** | Puzzle / Directional Arithmetic Puzzle | In Development | Navigate a hex grid by adding and subtracting tile values to hit the exact target. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **LastLink** | Word Puzzle | In Development | Link the words. Close the chain. | Google Play, Microsoft Store, itch.io, Web (planned) |
 | **Node Attack** | Strategy | Available Now | Command a living network, sever enemy links, and conquer a 50-level cosmic strategy campaign. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.nodeattack`), itch.io (`https://olaidigitalstudios.itch.io/node-attack`) |
 | **Rotatle** | Word Puzzle | Available Now | Rotate the board, guide falling letters, and solve clever word puzzles. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.rotatle`), Microsoft Store (`https://apps.microsoft.com/detail/9p3g46b9z54f?hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/rotatle`), Web (`https://rotatle.netlify.app/`) |
+| **Tripoint** | Geography Puzzle | In Development | Triangulate the world. | Google Play, Microsoft Store, itch.io, Web (planned) |
 | **Zen Fourier** | Puzzle | Available Now | Tune harmonic signals to restore lost shapes and uncover the memories of a vanished civilization. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.zenfourier`), Microsoft Store (`https://apps.microsoft.com/detail/9ng72fqgrb54?hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/zen-fourier`) |
 
 ### Studio App Catalog
 
 | App | Genre | Status | Tagline | Configured platforms |
 | :--- | :--- | :--- | :--- | :--- |
-| **Offreel** | Application | In Development | A player-first studio application in active development. | Google Play (planned; no URL configured) |
+| **Offreel** | Application | Available Now | A player-first studio application in active development. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.offreel`) |
 
 ---
 ## 8. Functional Requirements

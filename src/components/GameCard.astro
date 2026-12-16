@@ -24,7 +24,8 @@ const platformNames: Record<string, string> = {
   'itch': 'itch.io',
   'steam': 'Steam',
   'app-store': 'App Store',
-  'web': 'Web'
+  'web': 'Web',
+  'reddit': 'Reddit'
 };
 ---
 
@@ -101,13 +102,18 @@ const platformNames: Record<string, string> = {
     <div class="mt-auto pt-2 flex justify-center">
       {storeLinks && storeLinks.length > 0 && (
         isLive ? (
-          <div class="flex items-center justify-center gap-2.5">
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
             {storeLinks.map((link) => {
               const hasUrl = Boolean(link.url) && link.url?.trim().toUpperCase() !== 'TBD';
               const platformName = platformNames[link.platform] ?? link.label;
               const isWeb = link.platform === 'web';
-              const activeTooltip = isWeb ? 'Play on Web' : `Get on ${platformName}`;
-              const activeAria = isWeb ? `Play ${title} on Web (opens in new tab)` : `Get ${title} on ${platformName} (opens in new tab)`;
+              const isReddit = link.platform === 'reddit';
+              const activeTooltip = isWeb ? 'Play on Web' : isReddit ? 'Play on Reddit' : `Get on ${platformName}`;
+              const activeAria = isWeb
+                ? `Play ${title} on Web (opens in new tab)`
+                : isReddit
+                  ? `Play ${title} on Reddit (opens in new tab)`
+                  : `Get ${title} on ${platformName} (opens in new tab)`;
 
               return hasUrl ? (
                 <a

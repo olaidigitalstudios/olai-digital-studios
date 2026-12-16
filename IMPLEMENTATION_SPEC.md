@@ -183,8 +183,10 @@ export default {
 │   │       ├── fragma.json
 │   │       ├── grid-leap.json
 │   │       ├── hex-leap.json
+│   │       ├── lastlink.json
 │   │       ├── node-attack.json
 │   │       ├── rotatle.json
+│   │       ├── tripoint.json
 │   │       └── zen-fourier.json
 │   ├── layouts/
 │   │   └── BaseLayout.astro        # Master HTML shell, GA4, SEO, OpenGraph, JSON-LD & Tooltip mount
@@ -237,6 +239,7 @@ export default {
 - **Accessible Tooltip Binding:** Anchors and buttons declare both accessible `aria-label` and visual `data-tooltip` attributes.
 - **Contextual Copy Generation:**
   - Live Web build: `"Play on Web"`
+  - Live Reddit launch: `"Play on Reddit"`
   - Planned Web build: `"Web — Planned"`
   - Active platform store link: `"Get on [Platform]"`
   - In-development store target: `"[Platform] — Planned"`

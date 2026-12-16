@@ -2,31 +2,39 @@
   "title": "Checkless",
   "tagline": "Solve chess-inspired puzzles on a rotating cylindrical board.",
   "genre": "Puzzle",
-  "status": "In Development",
-  "coverImage": "../../assets/images/games/checkless.png",
-  "coverAlt": "Checkless key art showing jade chess pieces on rotating cylindrical puzzle board",
+  "status": "Available Now",
+  "coverImage": "../../assets/images/games/checkless.jpg",
+  "coverAlt": "Checkless key art showing a carved jade knight chess piece on a rotating cylindrical board",
   "featuredOrder": 7,
   "storeLinks": [
     {
       "platform": "google-play",
-      "label": "Google Play",
+      "label": "Get on Google Play",
       "url": "https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless",
-      "primary": false
+      "primary": true
     },
     {
       "platform": "microsoft-store",
-      "label": "Microsoft Store",
+      "label": "Get it from Microsoft Store",
+      "url": "https://apps.microsoft.com/search/publisher?name=OLAI+Digital+Studios&hl=en-US&gl=IN",
       "primary": false
     },
     {
       "platform": "itch",
-      "label": "itch.io",
+      "label": "Play on itch.io",
+      "url": "https://olaidigitalstudios.itch.io/checkless",
       "primary": false
     },
     {
       "platform": "web",
       "label": "Web",
-      "url": "https://checkless.netlify.app/",
+      "url": "https://checkless-chess-puzzle.netlify.app/",
+      "primary": false
+    },
+    {
+      "platform": "reddit",
+      "label": "Reddit",
+      "url": "https://www.reddit.com/r/Checkless/",
       "primary": false
     }
   ]

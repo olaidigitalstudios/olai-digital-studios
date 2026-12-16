@@ -2,15 +2,16 @@
   "title": "Offreel",
   "tagline": "A player-first studio application in active development.",
   "genre": "Application",
-  "status": "In Development",
+  "status": "Available Now",
   "coverImage": "../../assets/images/apps/offreel.png",
   "coverAlt": "Offreel key art showing Swipe Your Local Media, Offline and a vertical media player card",
   "featuredOrder": 1,
   "storeLinks": [
     {
       "platform": "google-play",
-      "label": "Google Play",
-      "primary": false
+      "label": "Get on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.olaidigitalstudios.offreel",
+      "primary": true
     }
   ]
 }

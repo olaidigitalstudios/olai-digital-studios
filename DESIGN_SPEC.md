@@ -155,7 +155,7 @@ Standardized CSS custom properties in `:root` and registered directly in Tailwin
   4. **Centered Store Launcher Dock (Bottom):**
      - Centered row of 44×44px tactile icon tiles (`w-11 h-11 rounded-xl`).
      - **Live Games:** Active clickable tiles with hover lift (`-translate-y-0.5`), gold illumination (`text-accent-gold`, `border-accent-gold/40`, `bg-accent-gold/10`).
-     - **Tooltips:** Enforced `data-tooltip-placement="bottom"`. Displays **`Play on Web`** for browser editions, **`Get on [Platform]`** for store editions.
+     - **Tooltips:** Enforced `data-tooltip-placement="bottom"`. Displays **`Play on Web`** for browser editions, **`Play on Reddit`** for Reddit editions, and **`Get on [Platform]`** for store editions.
      - **In-Development Entries:** Explicitly labeled `"Planned on"` with matching disabled icon tiles (`cursor-not-allowed`, `select-none`, `opacity-60`). Tooltips read **`[Platform] — Planned`**.
      - **Available Entries Without a URL:** Render the platform tile as disabled with **`[Platform] (Coming Soon)`** tooltip copy.
 

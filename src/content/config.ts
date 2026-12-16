@@ -18,7 +18,8 @@ const catalogItemSchema = ({ image }: { image: () => z.ZodTypeAny }) =>
             'steam',
             'itch',
             'microsoft-store',
-            'web'
+            'web',
+            'reddit'
           ]),
           label: z.string(),
           url: z.string().optional(),

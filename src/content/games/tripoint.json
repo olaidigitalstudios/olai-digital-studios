@@ -1,0 +1,31 @@
+{
+  "title": "Tripoint",
+  "tagline": "Triangulate the world.",
+  "genre": "Geography Puzzle",
+  "status": "In Development",
+  "coverImage": "../../assets/images/games/tripoint.jpg",
+  "coverAlt": "Tripoint key art showing three glowing geometric beacons triangulating a target on a wireframe globe",
+  "featuredOrder": 13,
+  "storeLinks": [
+    {
+      "platform": "google-play",
+      "label": "Google Play",
+      "primary": false
+    },
+    {
+      "platform": "microsoft-store",
+      "label": "Microsoft Store",
+      "primary": false
+    },
+    {
+      "platform": "itch",
+      "label": "itch.io",
+      "primary": false
+    },
+    {
+      "platform": "web",
+      "label": "Web",
+      "primary": false
+    }
+  ]
+}
