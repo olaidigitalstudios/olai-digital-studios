@@ -175,6 +175,9 @@ export default {
 │   │   ├── apps/                   # Data files (one JSON file per studio app)
 │   │   │   └── offreel.json
 │   │   ├── devlogs/                # Markdown devlog entries (grouped by game reference)
+│   │   │   ├── bridgeshift-01-dual-rule-core.md
+│   │   │   ├── bridgeshift-02-solver-200-levels.md
+│   │   │   ├── bridgeshift-03-swipe-to-sever-polish.md
 │   │   │   ├── fragma-01-introducing-fragma.md
 │   │   │   ├── fragma-02-studio-lighting-and-feel.md
 │   │   │   └── fragma-03-50-objects-collection.md

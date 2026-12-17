@@ -106,6 +106,9 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
     │   ├── apps/                   # Studio app entries (one JSON file per app)
     │   │   └── offreel.json
     │   ├── devlogs/                # Markdown devlog posts per game
+    │   │   ├── bridgeshift-01-dual-rule-core.md
+    │   │   ├── bridgeshift-02-solver-200-levels.md
+    │   │   ├── bridgeshift-03-swipe-to-sever-polish.md
     │   │   ├── fragma-01-introducing-fragma.md
     │   │   ├── fragma-02-studio-lighting-and-feel.md
     │   │   └── fragma-03-50-objects-collection.md

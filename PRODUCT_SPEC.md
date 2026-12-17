@@ -155,7 +155,7 @@ Taglines and platform URLs below reflect the current game content entries. Only 
 
 | Title | Genre | Status | Tagline | Configured platform links |
 | :--- | :--- | :--- | :--- | :--- |
-| **BridgeShift** | Puzzle | Building | Connect the bridges, shift the letters, and decode each hidden word. | Google Play, Microsoft Store, itch.io, Web (planned) |
+| **BridgeShift** | Puzzle | Building | Connect the bridges, shift the letters, and decode each hidden word. | Google Play, Microsoft Store, itch.io, Web (planned); Devlog (`/games/bridgeshift`, 3 posts) |
 | **Checkless** | Puzzle | Live | Solve chess-inspired puzzles on a rotating cylindrical board. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.checkless`), Microsoft Store (`https://apps.microsoft.com/search/publisher?name=OLAI+Digital+Studios&hl=en-US&gl=IN`), itch.io (`https://olaidigitalstudios.itch.io/checkless`), Web (`https://checkless-chess-puzzle.netlify.app/`), Reddit (`https://www.reddit.com/r/Checkless/`) |
 | **Countagram** | Word Puzzle | Live | Crack the letter counts. Uncover every anagram. | Google Play (`https://play.google.com/store/apps/details?id=com.olaidigitalstudios.countagram`), Microsoft Store (`https://apps.microsoft.com/detail/9mvz4fhkbml5`), itch.io (`https://olaidigitalstudios.itch.io/countagram`), Web (`https://countagram.netlify.app/`) |
 | **Edgeless Checkers** | Strategy | Building | Master the 360° board where every edge is in play. | Google Play, Microsoft Store, itch.io, Web (planned) |
