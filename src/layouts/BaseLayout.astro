@@ -65,7 +65,7 @@ const schemaGraph = {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
-          "availability": game.data.status === 'Available Now' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
+          "availability": game.data.status === 'Live' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
         }
       };
     }),
@@ -90,7 +90,7 @@ const schemaGraph = {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD",
-          "availability": app.data.status === 'Available Now' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
+          "availability": app.data.status === 'Live' ? "https://schema.org/InStock" : "https://schema.org/PreOrder"
         }
       };
     })

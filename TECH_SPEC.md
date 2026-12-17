@@ -102,9 +102,13 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
     │   ├── Tooltip.astro           # Singleton floating tooltip portal with collision detection
     │   └── Footer.astro            # Inquiries, Text Morph email copy & dual-channel support buttons
     ├── content/
-    │   ├── config.ts               # Shared game/app content schema and Zod validation
+    │   ├── config.ts               # Shared game/app & devlog content schemas (Zod)
     │   ├── apps/                   # Studio app entries (one JSON file per app)
     │   │   └── offreel.json
+    │   ├── devlogs/                # Markdown devlog posts per game
+    │   │   ├── fragma-01-introducing-fragma.md
+    │   │   ├── fragma-02-studio-lighting-and-feel.md
+    │   │   └── fragma-03-50-objects-collection.md
     │   └── games/                  # Game entries (one JSON file per game)
     │       ├── bridgeshift.json
     │       ├── checkless.json
@@ -114,14 +118,18 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
     │       ├── fragma.json
     │       ├── grid-leap.json
     │       ├── hex-leap.json
+    │       ├── lastlink.json
     │       ├── node-attack.json
     │       ├── rotatle.json
+    │       ├── tripoint.json
     │       └── zen-fourier.json
     ├── layouts/
     │   └── BaseLayout.astro        # HTML5 boilerplate, GA4 tag, SEO, OpenGraph, JSON-LD Schema
     └── pages/
         ├── index.astro             # Studio homepage aggregating Hero, Games, and Footer
-        └── privacy.astro           # Google Play compliant on-site Privacy Policy
+        ├── privacy.astro           # Google Play compliant on-site Privacy Policy
+        └── games/
+            └── [slug].astro        # Static devlog pages generated where posts.length > 0
 ```
 
 ---
@@ -157,13 +165,15 @@ The Olai Digital Studios website is architected as an ultra-fast, zero-runtime-o
 - Brand icons (Google Play, Microsoft Store, itch.io, Steam, App Store, Web, Reddit, GitHub) rendered from canonical Simple Icons vectors.
 - **Zero Browser Default Tooltips:** All SVG `<title>` elements are completely omitted. Parent links and badges carry explicit `aria-label` attributes for screen readers, preventing browsers from rendering the native OS tooltip.
 
-### 4.4 Game Cards (`src/components/GameCard.astro`)
+### 4.4 Game Cards (`src/components/GameCard.astro`) & Devlog Pages (`src/pages/games/[slug].astro`)
 - **Unobstructed 16:9 Frame:** Key artwork rendered with Sharp-optimized WebP images with an ambient blurred clone backdrop for non-standard aspect ratios.
+- **Metadata Row:** Minimal status (`Live` / `Building`) on the left, neutral `Devlog →` link on the right (rendered only when `devlogCount > 0`). Anchor `id={entry.id}` + `scroll-mt-12` enables direct card scrolling.
 - **Launcher Dock Behavior:**
-  - Available entries: Each platform tile is clickable only when its URL is configured. Links use `target="_blank"` and `rel="noopener noreferrer"`; missing URLs render a disabled **`[Platform] (Coming Soon)`** tile. Web links use **`Play on Web`**; Reddit links use **`Play on Reddit`**; store links use **`Get on [Platform]`**.
-  - In-development entries: Muted planned tiles with tooltips reading **`[Platform] — Planned`**.
-  - Taglines appear on cards for available entries; in-development entries show title and status without the tagline.
+  - `Live` entries: Each platform tile is clickable only when its URL is configured. Links use `target="_blank"` and `rel="noopener noreferrer"`; missing URLs render a disabled **`[Platform] (Coming Soon)`** tile. Web links use **`Play on Web`**; Reddit links use **`Play on Reddit`**; store links use **`Get on [Platform]`**.
+  - `Building` entries: Muted planned tiles with tooltips reading **`[Platform] — Planned`**.
+  - Taglines appear on cards for `Live` entries; `Building` entries show title and status without the tagline.
   - All card tooltips enforce `data-tooltip-placement="bottom"`.
+- **Dedicated Devlog Pages (`[slug].astro`):** `getStaticPaths()` emits `/games/[slug]` only for games with `posts.length > 0`. Renders compact horizontal header, responsive split timeline (`<details>` collapsed by default), and `#devlog-sort-btn` (`Newest first` ↔ `Oldest first`).
 
 ### 4.5 Studio Footer & Monetization Hub (`src/components/Footer.astro`)
 - **Text Morph Clipboard Copy:** Powered by `transitions-dev` character-diff morphing (`"Copy"` $\rightarrow$ `"Copied!"` $\rightarrow$ `"Copy"` after 2.5s) using `navigator.clipboard` with an invisible `textarea` fallback for legacy browsers.
@@ -188,7 +198,7 @@ const catalogItemSchema = ({ image }) =>
     title: z.string().min(1, 'Title is required'),
     tagline: z.string().max(120, 'Tagline must be under 120 characters'),
     genre: z.string(),
-    status: z.enum(['Available Now', 'In Development', 'Early Access']),
+    status: z.enum(['Live', 'Building', 'Early Access']),
     coverImage: image(),
     coverAlt: z.string(),
     featuredOrder: z.number().default(99),
@@ -203,9 +213,20 @@ const catalogItemSchema = ({ image }) =>
 const gamesCollection = defineCollection({ type: 'data', schema: catalogItemSchema });
 const appsCollection = defineCollection({ type: 'data', schema: catalogItemSchema });
 
+const devlogsCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    game: reference('games'),
+    title: z.string().min(1, 'Title is required'),
+    date: z.coerce.date(),
+    summary: z.string().max(180).optional()
+  })
+});
+
 export const collections = {
   games: gamesCollection,
-  apps: appsCollection
+  apps: appsCollection,
+  devlogs: devlogsCollection
 };
 ```
 

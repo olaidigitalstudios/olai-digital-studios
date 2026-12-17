@@ -171,9 +171,13 @@ export default {
 │   │   ├── Tooltip.astro           # Artisanal unscaled floating tooltip engine with is-gliding transitions
 │   │   └── Footer.astro            # Monetization dock (Cashfree & PayPal), Text Morph email copy, copyright
 │   ├── content/
-│   │   ├── config.ts               # Zod collection schema for game and app entries
+│   │   ├── config.ts               # Zod collection schema for game, app, and devlog entries
 │   │   ├── apps/                   # Data files (one JSON file per studio app)
 │   │   │   └── offreel.json
+│   │   ├── devlogs/                # Markdown devlog entries (grouped by game reference)
+│   │   │   ├── fragma-01-introducing-fragma.md
+│   │   │   ├── fragma-02-studio-lighting-and-feel.md
+│   │   │   └── fragma-03-50-objects-collection.md
 │   │   └── games/                  # Data files (one JSON file per studio title)
 │   │       ├── bridgeshift.json
 │   │       ├── checkless.json
@@ -192,7 +196,9 @@ export default {
 │   │   └── BaseLayout.astro        # Master HTML shell, GA4, SEO, OpenGraph, JSON-LD & Tooltip mount
 │   └── pages/
 │       ├── index.astro             # Single-page layout composition (Hero + GamesSection + Footer)
-│       └── privacy.astro           # Google Play Developer Policy compliant privacy policy
+│       ├── privacy.astro           # Google Play Developer Policy compliant privacy policy
+│       └── games/
+│           └── [slug].astro        # Dedicated static devlog page (compact header + collapsible timeline)
 ├── .gitignore                      # Standard Astro/Node ignore rules
 ├── astro.config.mjs                # Astro engine configuration (Netlify site URL)
 ├── package.json                    # Project dependencies and npm scripts

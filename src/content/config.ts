@@ -1,11 +1,11 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 
 const catalogItemSchema = ({ image }: { image: () => z.ZodTypeAny }) =>
   z.object({
     title: z.string().min(1, 'Title is required'),
     tagline: z.string().max(120, 'Tagline must be under 120 characters'),
     genre: z.string(),
-    status: z.enum(['Available Now', 'In Development', 'Early Access']),
+    status: z.enum(['Live', 'Building', 'Early Access']),
     coverImage: image(),
     coverAlt: z.string(),
     featuredOrder: z.number().default(99),
@@ -39,7 +39,18 @@ const appsCollection = defineCollection({
   schema: catalogItemSchema
 });
 
+const devlogsCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    game: reference('games'),
+    title: z.string().min(1, 'Title is required'),
+    date: z.coerce.date(),
+    summary: z.string().max(180).optional()
+  })
+});
+
 export const collections = {
   games: gamesCollection,
-  apps: appsCollection
+  apps: appsCollection,
+  devlogs: devlogsCollection
 };

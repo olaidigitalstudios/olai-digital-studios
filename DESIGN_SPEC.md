@@ -145,19 +145,24 @@ Standardized CSS custom properties in `:root` and registered directly in Tailwin
 
 ### 3.2 Games and Apps Catalog (`GamesSection.astro` / `GameCard.astro`)
 - **Catalog Switcher:** Two opposing `Our Games` and `Our Apps` headings act as accessible tabs. The active heading is white with an expanded Champagne Gold accent line; the inactive heading is muted. The selected grid is shown and the other hidden.
-- **Catalog Scale:** The Games tab contains 11 titles; the Apps tab contains Offreel.
-- **Shared Card Component:** `GameCard.astro` renders both game and app entries, accepting either the `game` or `item` property.
+- **Catalog Scale:** The Games tab contains 13 titles; the Apps tab contains Offreel.
+- **Shared Card Component:** `GameCard.astro` renders both game and app entries (`id={entry.id}` + `scroll-mt-12` for anchor scrolling), accepting either the `game` or `item` property.
 - **Structure:** Obsidian vertical card (`h-full flex flex-col rounded-2xl bg-gradient-to-b from-surface-elevated/40 via-surface to-surface border-t border-t-white/20 border-x border-x-white/10 border-b border-b-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_8px_24px_-8px_rgba(0,0,0,0.6)] overflow-hidden`).
 - **Card Anatomy:**
-  1. **Clean Key Art Frame (Top):** 16:9 aspect ratio (`aspect-video bg-black/60`). 100% clean art with zero overlays. Non-16:9 images feature an ambient blurred background clone so art is never clipped. For in-development titles, the art frame renders in monochromatic classic lock (`grayscale contrast-[1.08] opacity-80`), providing immediate visual contrast against live releases.
-  2. **Metadata Row:** Single concise genre in Champagne Gold uppercase tracking positioned opposite a release status pill (`● Available Now` in emerald, `● In Development` in amber).
-  3. **Centered Title & Tagline:** High-contrast bold display title in `Manrope`. The 2-line muted tagline subtitle appears for available entries only; in-development entries omit it.
+  1. **Clean Key Art Frame (Top):** 16:9 aspect ratio (`aspect-video bg-black/60`). 100% clean art with zero overlays. Non-16:9 images feature an ambient blurred background clone so art is never clipped. For `Building` titles, the art frame renders in monochromatic classic lock (`grayscale contrast-[1.08] opacity-80`), providing immediate visual contrast against `Live` releases.
+  2. **Metadata Row:** Left-aligned minimal release status indicator (`● Live` with emerald dot, `● Building` with pulsing amber dot, uppercase sans, no pill border) positioned opposite a neutral monochrome **`Devlog →`** link (`/games/[slug]`, `text-stone-400 hover:text-stone-100`, shown only when the game has ≥ 1 devlog post).
+  3. **Centered Title & Tagline:** High-contrast bold display title in `Manrope`. The 2-line muted tagline subtitle appears for `Live` entries only; `Building` entries omit it.
   4. **Centered Store Launcher Dock (Bottom):**
      - Centered row of 44×44px tactile icon tiles (`w-11 h-11 rounded-xl`).
      - **Live Games:** Active clickable tiles with hover lift (`-translate-y-0.5`), gold illumination (`text-accent-gold`, `border-accent-gold/40`, `bg-accent-gold/10`).
      - **Tooltips:** Enforced `data-tooltip-placement="bottom"`. Displays **`Play on Web`** for browser editions, **`Play on Reddit`** for Reddit editions, and **`Get on [Platform]`** for store editions.
-     - **In-Development Entries:** Explicitly labeled `"Planned on"` with matching disabled icon tiles (`cursor-not-allowed`, `select-none`, `opacity-60`). Tooltips read **`[Platform] — Planned`**.
-     - **Available Entries Without a URL:** Render the platform tile as disabled with **`[Platform] (Coming Soon)`** tooltip copy.
+     - **Building Entries:** Explicitly labeled `"Planned on"` with matching disabled icon tiles (`cursor-not-allowed`, `select-none`, `opacity-60`). Tooltips read **`[Platform] — Planned`**.
+     - **Live Entries Without a URL:** Render the platform tile as disabled with **`[Platform] (Coming Soon)`** tooltip copy.
+
+### 3.2.1 Dedicated Game Devlog Page (`src/pages/games/[slug].astro`)
+- **Compact Header:** Horizontal `sm:flex-row` header (`max-w-4xl`) with 16:9 WebP thumbnail, status + genre metadata, title, tagline, and compact store dock. Top `Back to Studio` link scrolls directly to `/#${game.id}`.
+- **Responsive Split Timeline:** Vertical left-rail timeline on mobile (`< 768px`), transitioning to a 2-column split timeline on desktop (`md:grid-cols-[130px_1fr]`) with right-aligned dates in the left gutter and gold-ringed rail nodes.
+- **Interactive Controls:** Collapsible `<details>` entries (all collapsed by default, showing title, summary, and chevron) and a `#devlog-sort-btn` chronological toggle (`Newest first ↓` ↔ `Oldest first ↑`).
 
 ---
 

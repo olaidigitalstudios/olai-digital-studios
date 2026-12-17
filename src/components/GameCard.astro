@@ -7,16 +7,17 @@ import StoreIcon from './StoreIcon.astro';
 interface Props {
   game?: CollectionEntry<'games'> | CollectionEntry<'apps'>;
   item?: CollectionEntry<'games'> | CollectionEntry<'apps'>;
+  devlogCount?: number;
 }
 
 const entry = Astro.props.item || Astro.props.game;
+const devlogCount = Astro.props.devlogCount ?? 0;
 if (!entry) {
   throw new Error('GameCard requires an item or game prop');
 }
-const { title, tagline, genre, status, coverImage, coverAlt, storeLinks } = entry.data;
+const { title, tagline, status, coverImage, coverAlt, storeLinks } = entry.data;
 
-const isLive = status === 'Available Now';
-const singleGenre = genre.split('/')[0].trim();
+const isLive = status === 'Live';
 
 const platformNames: Record<string, string> = {
   'google-play': 'Google Play',
@@ -29,7 +30,7 @@ const platformNames: Record<string, string> = {
 };
 ---
 
-<article class="relative flex flex-col h-full rounded-2xl bg-gradient-to-b from-surface-elevated/40 via-surface to-surface border-t border-t-white/20 border-x border-x-white/10 border-b border-b-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_8px_24px_-8px_rgba(0,0,0,0.6)] overflow-hidden">
+<article id={entry.id} class="scroll-mt-12 relative flex flex-col h-full rounded-2xl bg-gradient-to-b from-surface-elevated/40 via-surface to-surface border-t border-t-white/20 border-x border-x-white/10 border-b border-b-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_8px_24px_-8px_rgba(0,0,0,0.6)] overflow-hidden">
 
   <!-- 1. Pure, 100% Clean Key Art Frame (Zero Overlays / No Badges on Art) -->
   <div
@@ -66,21 +67,29 @@ const platformNames: Record<string, string> = {
   <!-- 2. Clean Card Body -->
   <div class="flex flex-col flex-1 p-5 gap-4">
 
-    <!-- Metadata Row: Genre + Status (Moved from image) -->
+    <!-- Metadata Row: Redesigned Status (Left) + Neutral Devlog Link (Right) -->
     <div class="flex items-center justify-between gap-2 text-[11px] font-sans">
-      <span class="text-accent-gold font-semibold uppercase tracking-wider truncate max-w-[65%]">
-        {singleGenre}
-      </span>
       <span
-        class={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-medium tracking-normal shrink-0 ${
-          isLive
-            ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/30'
-            : 'bg-amber-950/60 text-amber-400 border border-amber-500/30'
+        class={`inline-flex items-center gap-1.5 font-medium tracking-wide uppercase shrink-0 ${
+          isLive ? 'text-stone-300' : 'text-stone-400'
         }`}
       >
-        <span class={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`} aria-hidden="true"></span>
+        <span
+          class={`w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`}
+          aria-hidden="true"
+        ></span>
         {status}
       </span>
+
+      {devlogCount > 0 && (
+        <a
+          href={`/games/${entry.id}`}
+          class="inline-flex items-center gap-1 text-stone-400 hover:text-stone-100 font-medium uppercase tracking-wider transition-colors duration-quick ease-smooth-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded group"
+        >
+          <span class="underline decoration-white/20 underline-offset-4 group-hover:decoration-stone-100/60 transition-colors">Devlog</span>
+          <span aria-hidden="true" class="transition-transform duration-quick group-hover:translate-x-0.5">&rarr;</span>
+        </a>
+      )}
     </div>
 
     <!-- Centered Game Title & Tagline Subtitle -->

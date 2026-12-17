@@ -12,6 +12,13 @@ const allApps = await getCollection('apps');
 const sortedApps = allApps.sort(
   (a, b) => (a.data.featuredOrder ?? 99) - (b.data.featuredOrder ?? 99)
 );
+
+const allDevlogs = await getCollection('devlogs');
+const devlogCounts = allDevlogs.reduce<Record<string, number>>((acc, post) => {
+  const gameId = post.data.game.id;
+  acc[gameId] = (acc[gameId] ?? 0) + 1;
+  return acc;
+}, {});
 ---
 
 <section id="games" class="py-20 sm:py-24 px-4">
@@ -81,7 +88,7 @@ const sortedApps = allApps.sort(
           class="catalog-card-item flex flex-col h-full"
           style={`--card-stagger: ${index};`}
         >
-          <GameCard game={game} />
+          <GameCard game={game} devlogCount={devlogCounts[game.id] ?? 0} />
         </li>
       ))}
     </ul>
