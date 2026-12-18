@@ -40,7 +40,14 @@ const schemaGraph = {
         "@type": "ContactPoint",
         "email": "olaidigitalstudios@gmail.com",
         "contactType": "customer support"
-      }
+      },
+      "sameAs": [
+        "https://www.youtube.com/@OlaiDigitalStudios",
+        "https://www.instagram.com/olaidigitalstudios/",
+        "https://www.facebook.com/profile.php?id=61597883542722",
+        "https://github.com/DhineshMoorthy-gamedev",
+        "https://www.linkedin.com/in/dhinesh-m-7627b6203"
+      ]
     },
     ...allGames.map((game) => {
       const playStore = game.data.storeLinks?.find((l) => l.platform === 'google-play' && l.url);

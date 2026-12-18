@@ -1,5 +1,6 @@
 ---
 // Hero.astro — Full-viewport minimalist landing screen
+import SocialLinks from './SocialLinks.astro';
 const location = 'Chennai, Tamil Nadu, India';
 ---
 
@@ -50,6 +51,9 @@ const location = 'Chennai, Tamil Nadu, India';
         <span class="w-1.5 h-1.5 rounded-full bg-accent-gold animate-pulse" aria-hidden="true"></span>
         <span class="text-accent-gold font-medium">Based in {location}</span>
       </div>
+
+      <!-- Social Media & Contact Links -->
+      <SocialLinks class="hero-social justify-center mt-5 sm:mt-6" tooltipPlacement="bottom" />
     </div>
 
   </div>
@@ -151,6 +155,10 @@ const location = 'Chennai, Tamil Nadu, India';
     animation: heroFadeIn 450ms var(--ease-smooth-out) 320ms both;
   }
 
+  .hero-social {
+    animation: heroFadeIn 450ms var(--ease-smooth-out) 380ms both;
+  }
+
   .hero-scroll {
     animation: heroFadeIn 450ms var(--ease-smooth-out) 450ms both;
   }
@@ -160,6 +168,7 @@ const location = 'Chennai, Tamil Nadu, India';
     .hero-subtitle,
     .hero-thesis,
     .hero-badge,
+    .hero-social,
     .hero-scroll,
     .hero-ambient-glow {
       animation: none !important;

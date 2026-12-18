@@ -1,5 +1,6 @@
 ---
 // Footer.astro — Studio footer with brand mark and Text Morph email copy
+import SocialLinks from './SocialLinks.astro';
 const contactEmail = 'olaidigitalstudios@gmail.com';
 const currentYear = new Date().getFullYear();
 
@@ -38,6 +39,8 @@ const lastUpdatedIso = new Date().toISOString().split('T')[0];
         <p class="text-base text-stone-300 max-w-sm leading-relaxed mt-2">
           Independent game development studio based in Chennai, Tamil Nadu, India.
         </p>
+
+        <SocialLinks class="mt-1" tooltipPlacement="top" />
 
         <p class="font-sans text-xs text-stone-500 tracking-wide mt-1 select-none">
           Portfolio updated <time datetime={lastUpdatedIso} class="text-stone-400 font-medium">{lastUpdatedMonthYear}</time>
